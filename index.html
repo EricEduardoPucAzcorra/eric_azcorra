@@ -8,63 +8,7 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --peacock-blue: #0047AB;
-            --peacock-gradient: linear-gradient(135deg, #00d2ff 0%, #0047AB 100%);
-            --deep-bg: #020617;
-        }
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--deep-bg);
-            color: #f8fafc;
-            overflow-x: hidden;
-        }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.02);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 28px;
-            transition: all 0.3s ease;
-        }
-        .text-peacock {
-            background: var(--peacock-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        #vanta-canvas {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1;
-            opacity: 0.5;
-        }
-        .project-img-container {
-            overflow: hidden;
-            border-radius: 20px;
-            position: relative;
-            background: #1e293b;
-        }
-        .project-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: brightness(0.9);
-            transition: transform 0.5s ease;
-        }
-        .glass-card:hover .project-img {
-            transform: scale(1.05);
-        }
-        #cursor-dot { width: 6px; height: 6px; background: white; position: fixed; border-radius: 50%; pointer-events: none; z-index: 10000; }
-        #cursor-outline { width: 35px; height: 35px; border: 1px solid #00d2ff; position: fixed; border-radius: 50%; pointer-events: none; z-index: 10000; transition: transform 0.1s; }
-        .badge-glow { box-shadow: 0 0 15px rgba(0, 71, 171, 0.4); border: 1px solid rgba(0, 210, 255, 0.3); }
-        
-        /* Ajuste para que las etiquetas no se desborden */
-        .tech-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -73,9 +17,10 @@
     <div id="vanta-canvas"></div>
 
     <nav class="fixed w-full z-50 px-6 py-6">
-        <div class="max-w-6xl mx-auto glass-card px-8 py-4 flex justify-between items-center">
-            <div class="text-lg font-extrabold tracking-tighter">
-                <span class="text-peacock">ERIC EDUARDO</span><span class="text-white/40 font-light ml-2 uppercase text-xs tracking-widest">PUC AZCORRA</span>
+        <div class="max-w-6xl mx-auto glass-card px-4 md:px-8 py-4 flex justify-between items-center">
+            <div class="text-sm md:text-lg font-extrabold tracking-tighter">
+                <span class="text-peacock text-xs md:text-lg">ERIC EDUARDO</span>
+                <span class="hidden sm:inline text-white/40 font-light ml-2 uppercase text-[10px] tracking-widest">PUC AZCORRA</span>
             </div>
             <div class="hidden md:flex space-x-8 text-[11px] font-bold tracking-[0.2em] uppercase opacity-60">
                 <a href="#home" class="hover:text-white transition">Inicio</a>
@@ -92,8 +37,8 @@
         <div class="inline-flex items-center space-x-3 px-4 py-2 mb-8 glass-card badge-glow" data-aos="fade-down">
             <span class="text-[10px] font-black tracking-widest uppercase text-blue-400">Ing. en Desarrollo y Gestión de Software</span>
         </div>
-        <h1 class="text-5xl md:text-8xl font-extrabold mb-8 tracking-tighter leading-tight" data-aos="zoom-out">
-           Creatividad y tecnología <br> <span class="text-peacock">al servicio de grandes ideas.</span>
+        <h1 class="text-3xl md:text-8xl font-extrabold mb-8 tracking-tighter leading-tight" data-aos="zoom-out">
+            Creatividad y tecnología <br> <span class="text-peacock">al servicio de grandes ideas.</span>
         </h1>
         <p class="max-w-3xl text-slate-400 text-lg md:text-xl leading-relaxed mb-12" data-aos="fade-up" data-aos-delay="200">
             Desarrollador web con más de <span class="text-white font-bold">4 años de experencia transformando ideas en plataformas web sólidas y eficientes </span>, trabajando de la mano con startups y pequeñas empresas para crear soluciones adaptadas a sus necesidades reales.
@@ -299,30 +244,56 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
 
     <script>
+        // Detector de dispositivo móvil
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768;
+
+        // 1. VANTA.NET - Optimizado para rendimiento
         VANTA.NET({
             el: "#vanta-canvas",
-            mouseControls: true, touchControls: true, gyroControls: false,
-            minHeight: 200.00, minWidth: 200.00, scale: 1.00,
-            color: 0x0047AB, backgroundColor: 0x020617,
-            points: 12.00, maxDistance: 20.00, spacing: 16.00
+            mouseControls: !isMobile,
+            touchControls: false,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x0047AB,
+            backgroundColor: 0x020617,
+            points: isMobile ? 8.00 : 12.00, // Menos puntos en móvil
+            maxDistance: isMobile ? 15.00 : 20.00,
+            spacing: isMobile ? 20.00 : 16.00
         });
 
-        AOS.init({ duration: 1000, once: true });
-
-        const dot = document.getElementById('cursor-dot');
-        const outline = document.getElementById('cursor-outline');
-        window.addEventListener('mousemove', (e) => {
-            dot.style.left = e.clientX + 'px';
-            dot.style.top = e.clientY + 'px';
-            outline.animate({
-                left: (e.clientX - 17.5) + 'px',
-                top: (e.clientY - 17.5) + 'px'
-            }, { duration: 400, fill: "forwards" });
+        // 2. AOS - Desactivar en móvil para evitar saltos al hacer scroll
+        AOS.init({ 
+            duration: 1000, 
+            once: true,
+            disable: isMobile 
         });
 
-        VanillaTilt.init(document.querySelectorAll(".glass-card"), {
-            max: 5, speed: 400, glare: true, "max-glare": 0.1
-        });
+        // 3. CURSOR - Solo se mueve si no es móvil
+        if (!isMobile) {
+            const dot = document.getElementById('cursor-dot');
+            const outline = document.getElementById('cursor-outline');
+            window.addEventListener('mousemove', (e) => {
+                dot.style.left = e.clientX + 'px';
+                dot.style.top = e.clientY + 'px';
+                outline.animate({
+                    left: (e.clientX - 17.5) + 'px',
+                    top: (e.clientY - 17.5) + 'px'
+                }, { duration: 400, fill: "forwards" });
+            });
+        }
+
+        // 4. TILT - Desactivar en móvil (es molesto al intentar scrollear)
+        if (!isMobile) {
+            VanillaTilt.init(document.querySelectorAll(".glass-card"), {
+                max: 5,
+                speed: 400,
+                glare: true,
+                "max-glare": 0.1
+            });
+        }
     </script>
 </body>
 </html>
