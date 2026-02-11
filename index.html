@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eric Puc Azcorra | Software Architect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --peacock-blue: #0047AB;
+            --peacock-gradient: linear-gradient(135deg, #00d2ff 0%, #0047AB 100%);
+            --deep-bg: #020617;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--deep-bg);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            transition: all 0.3s ease;
+        }
+        .text-peacock {
+            background: var(--peacock-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        #vanta-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.5;
+        }
+        .project-img-container {
+            overflow: hidden;
+            border-radius: 20px;
+            position: relative;
+            background: #1e293b;
+        }
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.9);
+            transition: transform 0.5s ease;
+        }
+        .glass-card:hover .project-img {
+            transform: scale(1.05);
+        }
+        #cursor-dot { width: 6px; height: 6px; background: white; position: fixed; border-radius: 50%; pointer-events: none; z-index: 10000; }
+        #cursor-outline { width: 35px; height: 35px; border: 1px solid #00d2ff; position: fixed; border-radius: 50%; pointer-events: none; z-index: 10000; transition: transform 0.1s; }
+        .badge-glow { box-shadow: 0 0 15px rgba(0, 71, 171, 0.4); border: 1px solid rgba(0, 210, 255, 0.3); }
+        
+        /* Ajuste para que las etiquetas no se desborden */
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div>
+    <div id="vanta-canvas"></div>
+
+    <nav class="fixed w-full z-50 px-6 py-6">
+        <div class="max-w-6xl mx-auto glass-card px-8 py-4 flex justify-between items-center">
+            <div class="text-lg font-extrabold tracking-tighter">
+                <span class="text-peacock">ERIC EDUARDO</span><span class="text-white/40 font-light ml-2 uppercase text-xs tracking-widest">PUC AZCORRA</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-[11px] font-bold tracking-[0.2em] uppercase opacity-60">
+                <a href="#home" class="hover:text-white transition">Inicio</a>
+                <a href="#projects" class="hover:text-white transition">Proyectos</a>
+                <a href="#experience" class="hover:text-white transition">Experiencia</a>
+                <a href="#stack" class="hover:text-white transition">Tecnologías</a>
+            </div>
+            <a href="https://wa.me/529881057678?text=Hola%2C%20me%20interesa%20más%20información" target="_blank" class="text-[10px] bg-white text-black px-6 py-2.5 rounded-full font-black hover:scale-105 transition-all">CONTACTO</a>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex flex-col justify-center items-center text-center px-4 pt-20">
+        <br>
+        <div class="inline-flex items-center space-x-3 px-4 py-2 mb-8 glass-card badge-glow" data-aos="fade-down">
+            <span class="text-[10px] font-black tracking-widest uppercase text-blue-400">Ing. en Desarrollo y Gestión de Software</span>
+        </div>
+        <h1 class="text-5xl md:text-8xl font-extrabold mb-8 tracking-tighter leading-tight" data-aos="zoom-out">
+           Creatividad y tecnología <br> <span class="text-peacock">al servicio de grandes ideas.</span>
+        </h1>
+        <p class="max-w-3xl text-slate-400 text-lg md:text-xl leading-relaxed mb-12" data-aos="fade-up" data-aos-delay="200">
+            Desarrollador web con más de <span class="text-white font-bold">4 años de experencia transformando ideas en plataformas web sólidas y eficientes </span>, trabajando de la mano con startups y pequeñas empresas para crear soluciones adaptadas a sus necesidades reales.
+        </p>
+        <div class="flex space-x-6" data-aos="fade-up" data-aos-delay="400">
+            <a href="#projects" class="px-8 py-4 rounded-2xl font-bold bg-slate-900 text-white border border-slate-700 hover:border-blue-500 hover:text-blue-400 transition-all duration-300 shadow-xl">
+                Ver proyectos <i class="fa-solid fa-chevron-right ml-3 text-xs"></i>
+            </a>
+            <a href="#experience" class="glass-card px-10 py-4 rounded-2xl font-bold hover:bg-white/5 transition-all">Mi Trayectoria</a>
+            <a href="docs/Cv 2026 - Eric Eduardo Puc Azcorra.pdf" download class="glass-card px-10 py-4 rounded-2xl font-bold hover:bg-white/5 transition-all">Descargar mi CV</a>
+        </div>
+    </section>
+
+    <section id="stack" class="py-20 max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-6 gap-4" data-aos="fade-up">
+            <div class="glass-card p-6 text-center hover:border-blue-500/50">
+                <i class="fab fa-laravel text-3xl text-red-500 mb-2"></i>
+                <p class="text-[10px] font-bold">LARAVEL</p>
+            </div>
+            <div class="glass-card p-6 text-center hover:border-green-500/50">
+                <i class="fab fa-node-js text-3xl text-green-500 mb-2"></i>
+                <p class="text-[10px] font-bold">NODE.JS</p>
+            </div>
+            <div class="glass-card p-6 text-center hover:border-blue-400/50">
+                <i class="fab fa-vuejs text-3xl text-emerald-400 mb-2"></i>
+                <p class="text-[10px] font-bold">VUE 3</p>
+            </div>
+            <div class="glass-card p-6 text-center hover:border-red-600/50">
+                <i class="fab fa-angular text-3xl text-red-600 mb-2"></i>
+                <p class="text-[10px] font-bold">ANGULAR</p>
+            </div>
+            <div class="glass-card p-6 text-center hover:border-yellow-500/50">
+                <i class="fab fa-python text-3xl text-yellow-500 mb-2"></i>
+                <p class="text-[10px] font-bold">PYTHON</p>
+            </div>
+            <div class="glass-card p-6 text-center hover:border-blue-700/50">
+                <i class="fas fa-gem text-3xl text-red-600 mb-2"></i>
+                <p class="text-[10px] font-bold">RAILS</p>
+            </div>
+            <div class="glass-card p-6 text-center hover:border-blue-700/50">
+                <i class="fab fa-react text-3xl text-cyan-400 mb-2"></i>
+                <p class="text-[10px] font-bold">React</p>
+            </div>
+            <div class="glass-card p-6 text-center hover:border-blue-700/50">
+                <i class="fas fa-database text-3xl text-blue-600 mb-2"></i>
+                <p class="text-[10px] font-bold">Mysql | PostgreSQL</p>
+            </div>
+            <div class="glass-card p-6 text-center hover:border-blue-700/50">
+                <i class="fab fa-git-alt text-3xl text-orange-500"></i>
+                <p class="text-[10px] font-bold">Git</p>
+            </div> 
+            <div class="glass-card p-6 text-center hover:border-blue-700/50">
+                <i class="fab fa-bootstrap text-3xl text-purple-600"></i>
+                <p class="text-[10px] font-bold">Bootstrap</p>
+            </div>
+            <div class="glass-card p-6 text-center hover:border-blue-700/50">
+                <i class="fas fa-wind text-3xl text-cyan-400"></i> 
+                <p class="text-[10px] font-bold">Tailwind CSS</p>
+            </div>
+            <div class="glass-card p-6 text-center hover:border-blue-700/50">
+                <i class="fas fa-bolt text-3xl text-yellow-600"></i>
+                <p class="text-[10px] font-bold">Vite</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-32 max-w-7xl mx-auto px-6">
+        <h2 class="text-4xl font-black mb-16" data-aos="fade-right">Proyectos trabajados</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
+            <div class="glass-card p-4 group" data-aos="fade-up" data-tilt>
+                <div class="project-img-container h-72">
+                    <img src="images/cookies-orders.png" class="project-img" alt="Cooking Orders">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2">Cookies Orders</h3>
+                    <p class="text-slate-400 text-sm mb-6">Plataforma de gestión de comandas desarrollada con <strong>Laravel</strong>, diseñada para operar tanto en local como en línea. Permite administrar pedidos en tiempo real, optimizando los flujos de venta y cocina con una arquitectura escalable y segura.</p>
+                    <div class="tech-tags text-xs font-bold text-blue-400">
+                        <span>#Laravel</span> <span>#Vue3</span> <span>#PostgreSQL</span> <span>#NODE</span> <span>#Bootstrap</span> <span>#Git</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-4 group" data-aos="fade-up" data-aos-delay="200" data-tilt>
+                <div class="project-img-container h-72">
+                    <img src="images/scraping.jpg" class="project-img" alt="Scraping">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2">Scraping y análisis de datos web</h3>
+                    <p class="text-slate-400 text-sm mb-6">Plataforma de scraping desarrollada en <strong>Python</strong> para la extracción automatizada de datos desde sitios como <strong>Amazon</strong>, <strong>Inmuebles24</strong> y <strong>Etsy</strong>. Incluye un dashboard interactivo en tiempo real para monitorear precios, productos y tendencias.</p>
+                    <div class="tech-tags text-xs font-bold text-emerald-400">
+                        <span>#Python</span> <span>#HTML</span> <span>#CSS</span> <span>#Git</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div class="glass-card p-4 group" data-aos="fade-up" data-tilt>
+                <div class="project-img-container h-72">
+                    <img src="images/maya.png" class="project-img" alt="La Chaya Maya">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2">Tickets La Chaya Maya</h3>
+                    <p class="text-slate-400 text-sm mb-6">Plataforma integral de gestión interna para el área de mantenimiento de un restaurante, desarrollada con <strong>Laravel</strong>. Permite administrar inventarios, equipos y personal, así como el seguimiento de tickets y tareas, optimizando los procesos operativos y garantizando un control eficiente y escalable.</p>
+                    <div class="tech-tags text-xs font-bold text-blue-400">
+                        <span>#Laravel</span> <span>#Vue3</span> <span>#Mysql</span> <span>#Node</span> <span>#Bootstrap</span> <span>#Git</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-4 group" data-aos="fade-up" data-aos-delay="200" data-tilt>
+                <div class="project-img-container h-72">
+                    <img src="images/ebuy.png" class="project-img" alt="Ebuy properties">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2">Ebuy properties</h3>
+                    <p class="text-slate-400 text-sm mb-6">Plataforma inmobiliaria desarrollada con <strong>Laravel</strong> que centraliza y gestiona información de propiedades, permitiendo búsquedas avanzadas por ubicación, tipo de operación y categoría. Incluye filtros dinámicos y una estructura escalable orientada a ofrecer una experiencia clara y eficiente para los usuarios.</p>
+                    <div class="tech-tags text-xs font-bold text-emerald-400">
+                        <span>#Laravel</span> <span>#NODE</span> <span>#VITE</span> <span>#Bootstrap</span> <span>#Git</span> <span>#Api rest</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-32 bg-white/5">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-center text-4xl font-black mb-20 uppercase tracking-widest">Historial Profesional y laboral</h2>
+            <div class="space-y-20 border-l-2 border-blue-500/20 pl-8 ml-4">
+                
+                <div class="relative" data-aos="fade-left">
+                    <div class="absolute -left-[41px] top-0 w-5 h-5 bg-blue-600 rounded-full border-4 border-slate-950"></div>
+                    <span class="text-blue-500 font-bold text-xs tracking-widest uppercase">2023 — 2023</span>
+                    <h3 class="text-2xl font-bold mt-2">Diseño y desarrollador web</h3>
+                    <p class="text-slate-500 mb-6 font-medium">Impulso Like</p>
+                    <p class="text-slate-400 leading-relaxed italic">En Impulso Like, me desempeñé como un perfil integral enfocado en el desarrollo técnico y la estrategia visual, logrando optimizar procesos operativos y mejorar la presencia digital de la marca.</p>
+                </div>
+
+                <div class="relative" data-aos="fade-left" data-aos-delay="200">
+                    <div class="absolute -left-[41px] top-0 w-5 h-5 bg-slate-700 rounded-full border-4 border-slate-950"></div>
+                    <span class="text-slate-500 font-bold text-xs tracking-widest uppercase">2023 — 2023</span>
+                    <h3 class="text-2xl font-bold mt-2">Desarrollador Full Stack</h3>
+                    <p class="text-slate-500 mb-6 font-medium">Papelería Jordana — Sistema de Ventas y Control Administrativo</p>
+                    <p class="text-slate-400 leading-relaxed">Proyecto desarrollado de manera freelance para Papelería Jordana, enfocado en la creación de un sistema de ventas para la gestión integral del negocio. La plataforma permite administrar productos, categorías, usuarios, ventas, reportes e inventarios, así como el control de costos y autenticación de usuarios.</p>
+                </div>
+
+                <div class="relative" data-aos="fade-left" data-aos-delay="200">
+                    <div class="absolute -left-[41px] top-0 w-5 h-5 bg-slate-700 rounded-full border-4 border-slate-950"></div>
+                    <span class="text-slate-500 font-bold text-xs tracking-widest uppercase">2023 — 2024</span>
+                    <h3 class="text-2xl font-bold mt-2">Desarrollador Full Stack</h3>
+                    <p class="text-slate-500 mb-6 font-medium">Gobierno del Estado de Yucatán</p>
+                    <p class="text-slate-400 leading-relaxed">Mi labor se centró en la digitalización de procesos críticos y la gestión de infraestructura de software para el estado. Fui pieza clave en la transición de procesos manuales a sistemas automatizados que manejan datos sensibles y recursos públicos, asegurando siempre la integridad y disponibilidad de la información.</p>
+                </div>
+
+                <div class="relative" data-aos="fade-left" data-aos-delay="200">
+                    <div class="absolute -left-[41px] top-0 w-5 h-5 bg-slate-700 rounded-full border-4 border-slate-950"></div>
+                    <span class="text-slate-500 font-bold text-xs tracking-widest uppercase">2024 — 2025</span>
+                    <h3 class="text-2xl font-bold mt-2">Desarrollador Full Stack</h3>
+                    <p class="text-slate-500 mb-6 font-medium">Vengala company</p>
+                    <p class="text-slate-400 leading-relaxed">Mi mayor aporte fue la capacidad de materializar una idea de negocio en un producto funcional. Ayudé a la empresa a lanzar una aplicación propia (PIDO), reduciendo la dependencia de terceros y creando un canal directo de ventas. Además, mi gestión en servidores y bases de datos aseguró que la operación del restaurante no sufriera interrupciones técnicas, permitiendo un flujo constante de pedidos y atención al cliente.</p>
+                </div>
+
+                <div class="relative" data-aos="fade-left" data-aos-delay="200">
+                    <div class="absolute -left-[41px] top-0 w-5 h-5 bg-slate-700 rounded-full border-4 border-slate-950"></div>
+                    <span class="text-slate-500 font-bold text-xs tracking-widest uppercase">2025 — 2025</span>
+                    <h3 class="text-2xl font-bold mt-2">Desarrollador Full Stack</h3>
+                    <p class="text-slate-500 mb-6 font-medium">Dither Code</p>
+                    <p class="text-slate-400 leading-relaxed">Colaboración en el desarrollo de plataformas de ventas utilizadas por negocios reales, enfocadas en mejorar la eficiencia operativa y la experiencia del usuario mediante nuevas funcionalidades y mejoras continuas.</p>
+                </div>
+
+                <div class="relative" data-aos="fade-left" data-aos-delay="200">
+                    <div class="absolute -left-[41px] top-0 w-5 h-5 bg-slate-700 rounded-full border-4 border-slate-950"></div>
+                    <span class="text-slate-500 font-bold text-xs tracking-widest uppercase">2024 — 2025</span>
+                    <h3 class="text-2xl font-bold mt-2">Desarrollador Full Stack</h3>
+                    <p class="text-slate-500 mb-6 font-medium">Tech Systems</p>
+                    <p class="text-slate-400 leading-relaxed">Colaboración en proyectos del sector salud, desarrollando soluciones web que mejoran la gestión hospitalaria y la comunicación mediante aplicaciones integradas con WhatsApp.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center">
+        <h2 class="text-5xl font-black mb-10 tracking-tighter">¡Contactame <br><span class="text-peacock">sera un gusto ayudarte!</span></h2>
+        <div class="flex justify-center space-x-8 mb-16 flex-wrap gap-y-4">
+            <a href="https://linkedin.com/in/eric-azcorra-9ba444329" class="text-slate-600 hover:text-white transition-all text-2xl"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/EricEduardoPucAzcorra" class="text-slate-600 hover:text-white transition-all text-2xl"><i class="fab fa-github"></i></a>
+            <a href="https://gitlab.com/eric.azcorra.24" class="text-slate-600 hover:text-white transition-all text-2xl"><i class="fab fa-gitlab"></i></a>
+            <a href="https://www.facebook.com/eric.azcorra/" class="text-slate-600 hover:text-white transition-all text-2xl" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://wa.me/529881057678?text=Hola%2C%20me%20interesa%20más%20información" class="text-slate-600 hover:text-white transition-all text-2xl" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p class="text-[10px] font-black tracking-[0.5em] text-slate-700 uppercase">© 2026 ERIC EDUARDO PUC AZCORRA // Ingeniero en Desarrollo y Gestión de Software</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+
+    <script>
+        VANTA.NET({
+            el: "#vanta-canvas",
+            mouseControls: true, touchControls: true, gyroControls: false,
+            minHeight: 200.00, minWidth: 200.00, scale: 1.00,
+            color: 0x0047AB, backgroundColor: 0x020617,
+            points: 12.00, maxDistance: 20.00, spacing: 16.00
+        });
+
+        AOS.init({ duration: 1000, once: true });
+
+        const dot = document.getElementById('cursor-dot');
+        const outline = document.getElementById('cursor-outline');
+        window.addEventListener('mousemove', (e) => {
+            dot.style.left = e.clientX + 'px';
+            dot.style.top = e.clientY + 'px';
+            outline.animate({
+                left: (e.clientX - 17.5) + 'px',
+                top: (e.clientY - 17.5) + 'px'
+            }, { duration: 400, fill: "forwards" });
+        });
+
+        VanillaTilt.init(document.querySelectorAll(".glass-card"), {
+            max: 5, speed: 400, glare: true, "max-glare": 0.1
+        });
+    </script>
+</body>
+</html>
